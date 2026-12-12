@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { createEvent } from "../services/events.service";
+import { createEvent, listUpcomingEvents } from "../services/events.service";
 import { EventCodeExistsError } from "../errors/EventCodeExistsError";
 
 const CATEGORIES = ["concert", "conference", "sports", "theatre"];
@@ -87,5 +87,18 @@ export async function createEventController(req: Request, res: Response) {
     }
 
     return res.status(500).json({ message: "Internal server error" });
+  }
+}
+export async function listEventsController(
+  _req: Request,
+  res: Response
+) {
+  try {
+    const events = await listUpcomingEvents();
+    return res.status(200).json(events);
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal server error",
+    });
   }
 }

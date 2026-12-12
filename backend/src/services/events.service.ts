@@ -1,4 +1,4 @@
-import { insertEvent } from "../repositories/eventRepository";
+import { insertEvent, findUpcoming } from "../repositories/event.repository";
 import { EventCodeExistsError } from "../errors/EventCodeExistsError";
 
 export async function createEvent(event: {
@@ -19,4 +19,8 @@ export async function createEvent(event: {
 
     throw error;
   }
+}
+
+export async function listUpcomingEvents() {
+  return findUpcoming();
 }

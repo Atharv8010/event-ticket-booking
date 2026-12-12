@@ -40,3 +40,22 @@ export async function insertEvent(event: EventInput) {
     availableSeats: row.available_seats,
   };
 }
+export async function findUpcoming() {
+  const result = await pool.query(
+    `SELECT *
+     FROM events
+     WHERE date_time > NOW()
+     ORDER BY date_time ASC`
+  );
+
+  return result.rows.map((row) => ({
+    id: row.id,
+    eventCode: row.event_code,
+    name: row.name,
+    venue: row.venue,
+    category: row.category,
+    dateTime: row.date_time,
+    ticketPrice: Number(row.ticket_price),
+    availableSeats: row.available_seats,
+  }));
+}
