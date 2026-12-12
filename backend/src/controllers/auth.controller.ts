@@ -28,3 +28,32 @@ export async function loginController(req: Request, res: Response) {
     });
   }
 }
+
+import { register } from "../services/auth.service";
+import { EmailAlreadyExistsError } from "../errors/EmailAlreadyExistsError";
+
+export async function registerController(req: Request, res: Response) {
+  try {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "Name, email and password are required",
+      });
+    }
+
+    const user = await register(name, email, password);
+
+    return res.status(201).json(user);
+  } catch (error) {
+    if (error instanceof EmailAlreadyExistsError) {
+      return res.status(409).json({
+        message: "Email already registered",
+      });
+    }
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+}
