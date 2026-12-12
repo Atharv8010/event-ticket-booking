@@ -99,4 +99,17 @@ describe("POST /api/auth/login", () => {
 
     expect(response.status).toBe(400);
   });
+
+  it("does not expose password or password hash in the response", async () => {
+  const response = await request(app)
+    .post("/api/auth/login")
+    .send({
+      email: "test@example.com",
+      password: "password123",
+    });
+
+  expect(response.status).toBe(200);
+  expect(response.body).not.toHaveProperty("password");
+  expect(response.body).not.toHaveProperty("password_hash");
+});
 });
