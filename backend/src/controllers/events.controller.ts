@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
-import { createEvent, listUpcomingEvents } from "../services/events.service";
+import { createEvent, listUpcomingEvents, updateEvent } from "../services/events.service";
 import { EventCodeExistsError } from "../errors/EventCodeExistsError";
+import { EventNotFoundError } from "../errors/EventNotFoundError";
 
 const CATEGORIES = ["concert", "conference", "sports", "theatre"];
 
@@ -100,5 +101,94 @@ export async function listEventsController(
     return res.status(500).json({
       message: "Internal server error",
     });
+  }
+}
+export async function updateEventController(
+  req: Request,
+  res: Response
+) {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ message: "Invalid event ID" });
+  }
+
+  const allowedFields = [
+    "eventCode",
+    "name",
+    "venue",
+    "category",
+    "dateTime",
+    "ticketPrice",
+  ];
+
+  const fields: any = {};
+
+  for (const field of allowedFields) {
+    if (req.body[field] !== undefined) {
+      fields[field] = req.body[field];
+    }
+  }
+
+  if (Object.keys(fields).length === 0) {
+    return res.status(400).json({ message: "No valid fields provided" });
+  }
+
+  if (
+    ["eventCode", "name", "venue"].some(
+      (field) =>
+        fields[field] !== undefined &&
+        (typeof fields[field] !== "string" || !fields[field].trim())
+    )
+  ) {
+    return res.status(400).json({ message: "Invalid text field" });
+  }
+
+  if (
+    fields.category !== undefined &&
+    !CATEGORIES.includes(fields.category)
+  ) {
+    return res.status(400).json({ message: "Invalid category" });
+  }
+
+  if (
+    fields.ticketPrice !== undefined &&
+    (typeof fields.ticketPrice !== "number" ||
+      !Number.isFinite(fields.ticketPrice) ||
+      fields.ticketPrice < 0)
+  ) {
+    return res.status(400).json({ message: "Invalid ticket price" });
+  }
+
+  if (fields.dateTime !== undefined) {
+    if (
+      typeof fields.dateTime !== "string" ||
+      Number.isNaN(new Date(fields.dateTime).getTime())
+    ) {
+      return res.status(400).json({ message: "Invalid date" });
+    }
+
+    fields.dateTime = new Date(fields.dateTime);
+  }
+
+  for (const field of ["eventCode", "name", "venue"]) {
+    if (fields[field] !== undefined) {
+      fields[field] = fields[field].trim();
+    }
+  }
+
+  try {
+    const event = await updateEvent(id, fields);
+    return res.status(200).json(event);
+  } catch (error) {
+    if (error instanceof EventNotFoundError) {
+      return res.status(404).json({ message: error.message });
+    }
+
+    if (error instanceof EventCodeExistsError) {
+      return res.status(409).json({ message: error.message });
+    }
+
+    return res.status(500).json({ message: "Internal server error" });
   }
 }

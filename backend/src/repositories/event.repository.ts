@@ -59,3 +59,60 @@ export async function findUpcoming() {
     availableSeats: row.available_seats,
   }));
 }
+interface EventUpdateFields {
+  eventCode?: string;
+  name?: string;
+  venue?: string;
+  category?: string;
+  dateTime?: Date;
+  ticketPrice?: number;
+}
+
+export async function updateEventById(
+  id: number,
+  fields: EventUpdateFields
+) {
+  const columnMap: Record<string, string> = {
+    eventCode: "event_code",
+    name: "name",
+    venue: "venue",
+    category: "category",
+    dateTime: "date_time",
+    ticketPrice: "ticket_price",
+  };
+
+  const entries = Object.entries(fields);
+
+  const values = entries.map(([key, value]) =>
+    key === "dateTime" ? value : value
+  );
+
+  const setClause = entries
+    .map(([key], index) => `${columnMap[key]} = $${index + 1}`)
+    .join(", ");
+
+  const result = await pool.query(
+    `UPDATE events
+     SET ${setClause}
+     WHERE id = $${values.length + 1}
+     RETURNING *`,
+    [...values, id]
+  );
+
+  if (result.rows.length === 0) {
+    return null;
+  }
+
+  const row = result.rows[0];
+
+  return {
+    id: row.id,
+    eventCode: row.event_code,
+    name: row.name,
+    venue: row.venue,
+    category: row.category,
+    dateTime: row.date_time,
+    ticketPrice: Number(row.ticket_price),
+    availableSeats: row.available_seats,
+  };
+}
