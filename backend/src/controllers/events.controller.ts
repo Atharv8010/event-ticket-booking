@@ -2,6 +2,8 @@ import { Request, Response } from "express";
 import { createEvent, listUpcomingEvents, updateEvent } from "../services/events.service";
 import { EventCodeExistsError } from "../errors/EventCodeExistsError";
 import { EventNotFoundError } from "../errors/EventNotFoundError";
+import { deleteEvent } from "../services/events.service";
+import { EventHasBookingsError } from "../errors/EventHasBookingsError";
 
 const CATEGORIES = ["concert", "conference", "sports", "theatre"];
 
@@ -186,6 +188,28 @@ export async function updateEventController(
     }
 
     if (error instanceof EventCodeExistsError) {
+      return res.status(409).json({ message: error.message });
+    }
+
+    return res.status(500).json({ message: "Internal server error" });
+  }
+}
+export async function deleteEventController(req: Request, res: Response) {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ message: "Invalid event ID" });
+  }
+
+  try {
+    await deleteEvent(id);
+    return res.status(204).send();
+  } catch (error) {
+    if (error instanceof EventNotFoundError) {
+      return res.status(404).json({ message: error.message });
+    }
+
+    if (error instanceof EventHasBookingsError) {
       return res.status(409).json({ message: error.message });
     }
 

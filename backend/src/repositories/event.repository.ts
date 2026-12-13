@@ -116,3 +116,38 @@ export async function updateEventById(
     availableSeats: row.available_seats,
   };
 }
+export async function deleteEventById(id: number): Promise<boolean> {
+  const result = await pool.query(
+    "DELETE FROM events WHERE id = $1 RETURNING id",
+    [id]
+  );
+
+  return result.rows.length > 0;
+}
+
+export async function addSeatsById(id: number, seats: number) {
+  const result = await pool.query(
+    `UPDATE events
+     SET available_seats = available_seats + $1
+     WHERE id = $2
+     RETURNING *`,
+    [seats, id]
+  );
+
+  if (result.rows.length === 0) {
+    return null;
+  }
+
+  const row = result.rows[0];
+
+  return {
+    id: row.id,
+    eventCode: row.event_code,
+    name: row.name,
+    venue: row.venue,
+    category: row.category,
+    dateTime: row.date_time,
+    ticketPrice: Number(row.ticket_price),
+    availableSeats: row.available_seats,
+  };
+}
