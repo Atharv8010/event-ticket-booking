@@ -11,7 +11,7 @@ export function createApp() {
   app.use("/api/events", eventsRoutes);
   app.use("/api/bookings", bookingsRouter);
 
-  app.get("/health", (req, res) => {
+  app.get("/api/health", (req, res) => {
     res.status(200).json({ status: "ok" });
   });
 
