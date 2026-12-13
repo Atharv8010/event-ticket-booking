@@ -1,9 +1,9 @@
 import request from "supertest";
 import { createApp } from "../src/app";
 
-describe("GET /health", () => {
+describe("GET /api/health", () => {
   it("should return 200 and status ok", async () => {
-    const res = await request(createApp()).get("/health");
+    const res = await request(createApp()).get("/api/health");
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ status: "ok" });
