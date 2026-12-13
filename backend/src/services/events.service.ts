@@ -1,8 +1,6 @@
-import { insertEvent, findUpcoming } from "../repositories/event.repository";
+import { insertEvent, findUpcoming, updateEventById,deleteEventById,addSeatsById } from "../repositories/event.repository";
 import { EventCodeExistsError } from "../errors/EventCodeExistsError";
-import { updateEventById } from "../repositories/event.repository";
 import { EventNotFoundError } from "../errors/EventNotFoundError";
-import { deleteEventById } from "../repositories/event.repository";
 import { EventHasBookingsError } from "../errors/EventHasBookingsError";
 
 export async function createEvent(event: {
@@ -69,4 +67,17 @@ export async function deleteEvent(id: number): Promise<void> {
 
     throw error;
   }
+}
+
+export async function addSeats(
+  id: number,
+  seats: number
+) {
+  const updated = await addSeatsById(id, seats);
+
+  if (!updated) {
+    throw new EventNotFoundError();
+  }
+
+  return updated;
 }

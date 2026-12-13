@@ -6,6 +6,7 @@ import {
   listEventsController,
   updateEventController,
   deleteEventController,
+  addSeatsController,
 } from "../controllers/events.controller";
 
 const router = Router();
@@ -14,5 +15,7 @@ router.get("/", authenticate, listEventsController);
 router.post("/", authenticate, requireAdmin, createEventController);
 router.put("/:id", authenticate, requireAdmin, updateEventController);
 router.delete("/:id", authenticate, requireAdmin, deleteEventController);
+router.post("/:id/add-seats", authenticate, requireAdmin, addSeatsController);
+
 
 export default router;
