@@ -2,6 +2,8 @@ import { insertEvent, findUpcoming, updateEventById,deleteEventById,addSeatsById
 import { EventCodeExistsError } from "../errors/EventCodeExistsError";
 import { EventNotFoundError } from "../errors/EventNotFoundError";
 import { EventHasBookingsError } from "../errors/EventHasBookingsError";
+import { Event as AppEvent, EventSearchFilters } from "../types/event";
+import { searchEvents } from "../repositories/event.repository";
 
 export async function createEvent(event: {
   eventCode: string;
@@ -80,4 +82,10 @@ export async function addSeats(
   }
 
   return updated;
+}
+
+export async function searchUpcomingEvents(
+  filters: EventSearchFilters
+): Promise<AppEvent[]> {
+  return searchEvents(filters);
 }

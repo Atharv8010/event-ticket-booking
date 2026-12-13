@@ -1,4 +1,5 @@
 import pool from "../config/db";
+import { Event, EventSearchFilters } from "../types/event";
 
 interface EventInput {
   eventCode: string;
@@ -150,4 +151,65 @@ export async function addSeatsById(id: number, seats: number) {
     ticketPrice: Number(row.ticket_price),
     availableSeats: row.available_seats,
   };
+}
+
+export async function searchEvents(
+  filters: EventSearchFilters
+): Promise<Event[]> { {
+  const conditions: string[] = ["date_time > NOW()"];
+  const values: (string | number)[] = [];
+
+  if (filters.name) {
+    values.push(`%${filters.name}%`);
+    conditions.push(`name ILIKE $${values.length}`);
+  }
+
+  if (filters.venue) {
+    values.push(`%${filters.venue}%`);
+    conditions.push(`venue ILIKE $${values.length}`);
+  }
+
+  if (filters.category) {
+    values.push(filters.category);
+    conditions.push(`category = $${values.length}`);
+  }
+
+  if (filters.startDate) {
+    values.push(filters.startDate);
+    conditions.push(`date_time >= $${values.length}`);
+  }
+
+  if (filters.endDate) {
+    values.push(filters.endDate);
+    conditions.push(`date_time <= $${values.length}`);
+  }
+
+  if (filters.minPrice !== undefined) {
+    values.push(filters.minPrice);
+    conditions.push(`ticket_price >= $${values.length}`);
+  }
+
+  if (filters.maxPrice !== undefined) {
+    values.push(filters.maxPrice);
+    conditions.push(`ticket_price <= $${values.length}`);
+  }
+
+  const result = await pool.query(
+    `SELECT * FROM events
+     WHERE ${conditions.join(" AND ")}
+     ORDER BY date_time ASC`,
+    values
+  );
+
+  return result.rows.map((row) => ({
+  id: row.id,
+  eventCode: row.event_code,
+  name: row.name,
+  venue: row.venue,
+  category: row.category,
+  dateTime: row.date_time,
+  ticketPrice: Number(row.ticket_price),
+  availableSeats: row.available_seats,
+}));
+}
 }

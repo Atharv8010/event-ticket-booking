@@ -4,6 +4,8 @@ import { EventCodeExistsError } from "../errors/EventCodeExistsError";
 import { EventNotFoundError } from "../errors/EventNotFoundError";
 import { deleteEvent } from "../services/events.service";
 import { EventHasBookingsError } from "../errors/EventHasBookingsError";
+import { EventSearchFilters } from "../types/event";
+import { searchUpcomingEvents } from "../services/events.service";
 
 const CATEGORIES = ["concert", "conference", "sports", "theatre"];
 
@@ -237,6 +239,86 @@ export async function addSeatsController(req: Request, res: Response) {
       return res.status(404).json({ message: error.message });
     }
 
+    return res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+function parseSearchQuery(
+  query: any
+): { filters?: EventSearchFilters; error?: string } {
+  const filters: EventSearchFilters = {};
+
+  if (query.category !== undefined) {
+    if (!CATEGORIES.includes(query.category)) {
+      return { error: "Invalid category" };
+    }
+    filters.category = query.category;
+  }
+
+  if (query.startDate !== undefined) {
+    if (Number.isNaN(Date.parse(query.startDate))) {
+      return { error: "Invalid start date" };
+    }
+    filters.startDate = query.startDate;
+  }
+
+  if (query.endDate !== undefined) {
+    if (Number.isNaN(Date.parse(query.endDate))) {
+      return { error: "Invalid end date" };
+    }
+    filters.endDate = query.endDate;
+  }
+
+  if (query.minPrice !== undefined) {
+    const price = Number(query.minPrice);
+    if (!Number.isFinite(price) || price < 0) {
+      return { error: "Invalid minimum price" };
+    }
+    filters.minPrice = price;
+  }
+
+  if (query.maxPrice !== undefined) {
+    const price = Number(query.maxPrice);
+    if (!Number.isFinite(price) || price < 0) {
+      return { error: "Invalid maximum price" };
+    }
+    filters.maxPrice = price;
+  }
+
+  if (filters.startDate && filters.endDate &&
+      Date.parse(filters.startDate) > Date.parse(filters.endDate)) {
+    return { error: "Start date cannot be after end date" };
+  }
+
+  if (filters.minPrice !== undefined && filters.maxPrice !== undefined &&
+      filters.minPrice > filters.maxPrice) {
+    return { error: "Minimum price cannot exceed maximum price" };
+  }
+
+  if (typeof query.name === "string") {
+    const name = query.name.trim();
+    if (name) filters.name = name;
+  }
+
+  if (typeof query.venue === "string") {
+    const venue = query.venue.trim();
+    if (venue) filters.venue = venue;
+  }
+
+  return { filters };
+}
+
+export async function searchEventsController(req: Request, res: Response) {
+  const { filters, error } = parseSearchQuery(req.query);
+
+  if (error) {
+    return res.status(400).json({ message: error });
+  }
+
+  try {
+    const events = await searchUpcomingEvents(filters!);
+    return res.status(200).json(events);
+  } catch {
     return res.status(500).json({ message: "Internal server error" });
   }
 }
