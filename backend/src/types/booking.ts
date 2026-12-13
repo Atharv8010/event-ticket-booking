@@ -7,3 +7,14 @@ export interface Booking {
   bookedAt: string;
   status: "CONFIRMED" | "CANCELLED";
 }
+
+export interface BookingWithEvent extends Booking {
+  event: {
+    id: number;
+    eventCode: string;
+    name: string;
+    venue: string;
+    category: string;
+    dateTime: string;
+  };
+}
