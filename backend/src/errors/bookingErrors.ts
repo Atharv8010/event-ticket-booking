@@ -13,3 +13,27 @@ export class EventAlreadyStartedError extends Error {
     Object.setPrototypeOf(this, EventAlreadyStartedError.prototype);
   }
 }
+
+export class BookingNotFoundError extends Error {
+  constructor() {
+    super("Booking not found");
+    this.name = "BookingNotFoundError";
+    Object.setPrototypeOf(this, BookingNotFoundError.prototype);
+  }
+}
+
+export class NotBookingOwnerError extends Error {
+  constructor() {
+    super("You can only cancel your own bookings");
+    this.name = "NotBookingOwnerError";
+    Object.setPrototypeOf(this, NotBookingOwnerError.prototype);
+  }
+}
+
+export class BookingAlreadyCancelledError extends Error {
+  constructor() {
+    super("Booking is already cancelled");
+    this.name = "BookingAlreadyCancelledError";
+    Object.setPrototypeOf(this, BookingAlreadyCancelledError.prototype);
+  }
+}
