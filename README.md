@@ -1,3 +1,6 @@
+<img width="959" height="416" alt="Screenshot 2026-12-13 193300" src="https://github.com/user-attachments/assets/448413b2-e158-461b-9cd2-0bf125cd56bf" />
+<img width="959" height="412" alt="Screenshot 2026-12-13 185454" src="https://github.com/user-attachments/assets/8b7d5ecb-481a-40ae-a050-dec15284c1aa" />
+<img width="959" height="415" alt="Screenshot 2026-12-13 185439" src="https://github.com/user-attachments/assets/7b67a3fd-77b8-4905-986b-ed20e7e53b22" />
 # Ticket Booking: Event Ticket Booking System
 
 A full-stack event ticket booking application built for the Incubyte TDD kata. Users can register, log in, 
