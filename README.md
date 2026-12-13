@@ -309,9 +309,6 @@ event-ticket-booking/
 ### 4. Events Page
 ![Events Page](https://github.com/user-attachments/assets/0f555e2f-df69-4768-a66f-0642fceba408)
 
-### 5. Events Page
-![Events Page](https://github.com/user-attachments/assets/7b67a3fd-77b8-4905-986b-ed20e7e53b22)
-
 ### 6. Admin Manage Events
 ![Admin Manage Events](https://github.com/user-attachments/assets/d19f492e-e9e9-4ac0-8fd4-d8e65e60dcf9)
 
