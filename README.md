@@ -19,9 +19,7 @@ browse and search upcoming events, book tickets, and cancel eligible bookings. A
 - [Screenshots]
 - [Technical Decisions]
 - [Known Limitations]
-- [My AI Usage]<img width="959" height="414" alt="Screenshot 2026-12-13 185520" src="https://github.com/user-attachments/assets/830d1efa-5a37-47a9-a36a-09664925e446" />
-<img width="958" height="413" alt="Screenshot 2026-12-13 185509" src="https://github.com/user-attachments/assets/2c8b7ddc-209d-4de8-bb7a-ef8f8188df8d" />
-
+- [My AI Usage]
 
 ## Tech Stack
 
