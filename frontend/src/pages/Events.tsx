@@ -2,8 +2,7 @@ import { memo, useCallback, useEffect, useState } from "react";
 import { getEvents, searchEvents } from "../api/events";
 import { bookTickets } from "../api/bookings";
 import type { Event } from "../types/event";
-import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+
 
 const CATEGORIES = ["concert", "conference", "sports", "theatre"];
 
@@ -309,3 +308,4 @@ export default function Events() {
     </div>
   );
 }
+
