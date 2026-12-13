@@ -295,10 +295,24 @@ event-ticket-booking/
 ├── prompts/
 └── README.md
 ```
+## Screenshots
 
-<img width="959" height="414" alt="Screenshot 2026-12-13 185520" src="https://github.com/user-attachments/assets/ad810bd5-3788-4dc6-aa64-589f7f5c23e6" />
-<img width="958" height="413" alt="Screenshot 2026-12-13 185509" src="https://github.com/user-attachments/assets/7bc0861a-db35-4e36-9774-6c01bb0490fe" />
-<img width="959" height="412" alt="Screenshot 2026-12-13 185454" src="https://github.com/user-attachments/assets/6ca9f15c-3002-4402-a9bb-b457b03459dc" />
-<img width="959" height="415" alt="Screenshot 2026-12-13 185439" src="https://github.com/user-attachments/assets/0f555e2f-df69-4768-a66f-0642fceba408" />
-<img width="959" height="415" alt="Screenshot 2026-12-13 185439" src="https://github.com/user-attachments/assets/7b67a3fd-77b8-4905-986b-ed20e7e53b22" />
-<img width="959" height="416" alt="Screenshot 2026-12-13 193300" src="https://github.com/user-attachments/assets/d19f492e-e9e9-4ac0-8fd4-d8e65e60dcf9" />
+### 1. User Registration
+![User Registration](https://github.com/user-attachments/assets/ad810bd5-3788-4dc6-aa64-589f7f5c23e6)
+
+### 2. User Login
+![User Login](https://github.com/user-attachments/assets/7bc0861a-db35-4e36-9774-6c01bb0490fe)
+
+### 3. My Bookings
+![My Bookings](https://github.com/user-attachments/assets/6ca9f15c-3002-4402-a9bb-b457b03459dc)
+
+### 4. Events Page
+![Events Page](https://github.com/user-attachments/assets/0f555e2f-df69-4768-a66f-0642fceba408)
+
+### 5. Events Page
+![Events Page](https://github.com/user-attachments/assets/7b67a3fd-77b8-4905-986b-ed20e7e53b22)
+
+### 6. Admin Manage Events
+![Admin Manage Events](https://github.com/user-attachments/assets/d19f492e-e9e9-4ac0-8fd4-d8e65e60dcf9)
+
+
